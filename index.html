@@ -1,35 +1,444 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Грузоперевозки</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Везёт — грузоперевозки в Калининграде</title>
+  <meta name="description" content="Везёт — стильный и удобный сайт компании грузоперевозок. Расчёт стоимости, услуги, преимущества, FAQ и заявка." />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="Везёт">
+        <span class="logo__mark">В</span>
+        <span class="logo__text">
+          <strong>Везёт</strong>
+          <small>грузоперевозки</small>
+        </span>
+      </a>
 
-<body class="bg-gray-100">
+      <nav class="nav">
+        <a href="#services">Услуги</a>
+        <a href="#calc">Расчёт</a>
+        <a href="#about">О компании</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
 
-  <!-- Header -->
-  <header class="bg-white shadow p-4">
-    <div class="max-w-6xl mx-auto flex justify-between">
-      <h1 class="text-xl font-bold">Logistics</h1>
-      <button class="bg-blue-600 text-white px-4 py-2 rounded">
-        Заказать
+      <div class="header__actions">
+        <a class="phone" href="tel:+79000000000">+7 (900) 000-00-00</a>
+        <a class="btn btn--small btn--primary" href="#calc">Рассчитать стоимость</a>
+      </div>
+
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#services">Услуги</a>
+      <a href="#calc">Расчёт</a>
+      <a href="#about">О компании</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contacts">Контакты</a>
+      <a class="mobile-nav__phone" href="tel:+79000000000">+7 (900) 000-00-00</a>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="text-center py-20 bg-gray-200">
-    <h2 class="text-4xl font-bold mb-4">
-      Надежные грузоперевозки
-    </h2>
-    <p class="mb-6">Быстро. Безопасно. По всей стране.</p>
-    <button class="bg-blue-600 text-white px-6 py-3 rounded">
-      Оставить заявку
-    </button>
-  </section>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="eyebrow">Грузоперевозки • Переезды • Доставка</div>
+          <h1>Перевозки без суеты. Чётко, аккуратно, по делу.</h1>
+          <p class="hero__text">
+            Компания <strong>«Везёт»</strong> помогает с квартирными и офисными переездами, доставкой мебели,
+            техники и других грузов. Быстрый расчёт, понятные условия и спокойный процесс.
+          </p>
 
+          <div class="hero__buttons">
+            <a class="btn btn--primary" href="#calc">Рассчитать цену</a>
+            <a class="btn btn--ghost" href="#services">Смотреть услуги</a>
+          </div>
+
+          <div class="hero__stats">
+            <div class="stat">
+              <strong>24/7</strong>
+              <span>приём заявок</span>
+            </div>
+            <div class="stat">
+              <strong>15 мин</strong>
+              <span>на расчёт</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>прозрачный подход</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <!-- ЗАГЛУШКА: заменить изображение на своё или оставить как временное -->
+          <img
+            src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1200&q=80"
+            alt="Грузовой транспорт"
+          />
+          <div class="hero__card">
+            <span>Быстрый старт</span>
+            <strong>Заявка за 1 минуту</strong>
+            <p>Оставьте контакт, и менеджер свяжется для уточнения деталей.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <div class="container strip__grid">
+        <div>Квартирные переезды</div>
+        <div>Офисные перевозки</div>
+        <div>Межгород</div>
+        <div>Доставка мебели</div>
+        <div>Разгрузка и подъём</div>
+      </div>
+    </section>
+
+    <section class="section" id="calc">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="eyebrow">Расчёт стоимости</div>
+            <h2>Сразу видно, из чего складывается цена</h2>
+          </div>
+          <p>
+            Этот калькулятор пока работает на заглушках. Позже ты сможешь спокойно подставить реальные тарифы,
+            коэффициенты и надбавки.
+          </p>
+        </div>
+
+        <div class="calc">
+          <form class="calc__form" id="calcForm">
+            <label>
+              Тип перевозки
+              <select id="moveType">
+                <option value="1200">Квартирный переезд</option>
+                <option value="1500">Офисный переезд</option>
+                <option value="1000">Доставка мебели</option>
+                <option value="1800">Междугородняя перевозка</option>
+              </select>
+            </label>
+
+            <label>
+              Расстояние, км
+              <input type="number" id="distance" value="10" min="1" />
+            </label>
+
+            <label>
+              Объём груза, м³
+              <input type="number" id="volume" value="5" min="1" />
+            </label>
+
+            <label>
+              Этаж
+              <input type="number" id="floor" value="1" min="1" />
+            </label>
+
+            <label>
+              Есть лифт?
+              <select id="lift">
+                <option value="1">Да</option>
+                <option value="1.2">Нет</option>
+              </select>
+            </label>
+
+            <label>
+              Срочность
+              <select id="urgency">
+                <option value="1">Обычная</option>
+                <option value="1.15">Срочно</option>
+              </select>
+            </label>
+
+            <button class="btn btn--primary" type="submit">Посчитать</button>
+          </form>
+
+          <div class="calc__result">
+            <div class="calc__box">
+              <span>Примерная стоимость</span>
+              <strong id="price">2 450 ₽</strong>
+              <p id="priceNote">Расчёт предварительный. Итог зависит от деталей заказа.</p>
+            </div>
+
+            <div class="calc__details">
+              <h3>Что влияет на цену</h3>
+              <ul>
+                <li>тип услуги</li>
+                <li>дистанция</li>
+                <li>объём и вес</li>
+                <li>этажность</li>
+                <li>наличие лифта</li>
+                <li>срочность</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="services">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="eyebrow">Услуги</div>
+            <h2>Основные направления работы</h2>
+          </div>
+          <p>Блок можно расширять или сокращать под диплом и под реальные услуги компании.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card__icon">01</div>
+            <h3>Квартирные переезды</h3>
+            <p>Перевозка вещей, мебели и техники с аккуратной погрузкой и разгрузкой.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__icon">02</div>
+            <h3>Офисные переезды</h3>
+            <p>Перемещение рабочих мест, архивов, мебели и оргтехники без хаоса.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__icon">03</div>
+            <h3>Междугородние перевозки</h3>
+            <p>Доставка грузов по области и в другие города с контролем маршрута.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__icon">04</div>
+            <h3>Доставка мебели и техники</h3>
+            <p>Подходит для магазинов, частных заказов и аккуратной перевозки покупок.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="eyebrow">Преимущества</div>
+            <h2>Почему клиенту будет удобно работать с «Везёт»</h2>
+          </div>
+        </div>
+
+        <div class="benefits">
+          <div class="benefit">
+            <h3>Понятный расчёт</h3>
+            <p>Цена не должна выглядеть как лотерея. Клиент сразу видит, что и на что влияет.</p>
+          </div>
+          <div class="benefit">
+            <h3>Минимум лишних шагов</h3>
+            <p>Заявка, расчёт, подтверждение, доставка. Без лабиринтов и лишнего шума.</p>
+          </div>
+          <div class="benefit">
+            <h3>Аккуратная подача</h3>
+            <p>Вежливый тон, спокойная коммуникация и аккуратная работа с грузом.</p>
+          </div>
+          <div class="benefit">
+            <h3>Работа по договору</h3>
+            <p>Это усиливает доверие и делает процесс более прозрачным для клиента.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="about">
+      <div class="container about">
+        <div class="about__media">
+          <!-- ЗАГЛУШКА: заменить фото компании/автопарка -->
+          <img
+            src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1200&q=80"
+            alt="Склад и транспорт"
+          />
+        </div>
+
+        <div class="about__content">
+          <div class="eyebrow">О компании</div>
+          <h2>«Везёт» — сервис грузоперевозок, который не усложняет простые вещи</h2>
+          <p>
+            Здесь важна не только доставка, но и ощущение порядка. Пользователь должен быстро понять,
+            чем занимается компания, сколько примерно стоит перевозка и как оставить заявку.
+          </p>
+
+          <div class="about__facts">
+            <div class="fact">
+              <strong>7+</strong>
+              <span>лет опыта</span>
+            </div>
+            <div class="fact">
+              <strong>3000+</strong>
+              <span>выполненных заявок</span>
+            </div>
+            <div class="fact">
+              <strong>20+</strong>
+              <span>маршрутов</span>
+            </div>
+          </div>
+
+          <a class="btn btn--primary" href="#contacts">Оставить заявку</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="eyebrow">Как это работает</div>
+            <h2>Пять простых шагов</h2>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline__item">
+            <span>1</span>
+            <h3>Оставляете заявку</h3>
+            <p>Через форму, телефон или мессенджер.</p>
+          </div>
+          <div class="timeline__item">
+            <span>2</span>
+            <h3>Уточняем детали</h3>
+            <p>Тип груза, адреса, этажи, сроки и пожелания.</p>
+          </div>
+          <div class="timeline__item">
+            <span>3</span>
+            <h3>Считаем стоимость</h3>
+            <p>Предлагаем предварительный расчёт.</p>
+          </div>
+          <div class="timeline__item">
+            <span>4</span>
+            <h3>Подаём транспорт</h3>
+            <p>В назначенное время и по согласованному адресу.</p>
+          </div>
+          <div class="timeline__item">
+            <span>5</span>
+            <h3>Выполняем перевозку</h3>
+            <p>Аккуратно и без лишней беготни.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="faq">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="eyebrow">FAQ</div>
+            <h2>Частые вопросы</h2>
+          </div>
+        </div>
+
+        <div class="faq" id="faqList">
+          <details class="faq__item">
+            <summary>Сколько времени занимает расчёт?</summary>
+            <p>Обычно несколько минут после уточнения маршрута, объёма и типа груза.</p>
+          </details>
+
+          <details class="faq__item">
+            <summary>Можно ли заказать перевозку срочно?</summary>
+            <p>Да, для этого предусмотрена отдельная отметка в калькуляторе и форме заявки.</p>
+          </details>
+
+          <details class="faq__item">
+            <summary>Что входит в стоимость?</summary>
+            <p>Это зависит от условий. В шаблоне сайта оставлены места для твоих реальных правил и тарифов.</p>
+          </details>
+
+          <details class="faq__item">
+            <summary>Нужна ли предоплата?</summary>
+            <p>Здесь пока стоит заглушка. Позже можно вставить точный порядок оплаты.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacts" id="contacts">
+      <div class="container contacts__grid">
+        <div class="contacts__info">
+          <div class="eyebrow">Контакты</div>
+          <h2>Свяжитесь с нами удобным способом</h2>
+          <p>
+            Ниже стоят заглушки. Потом просто подставишь реальные контакты, адрес и режим работы.
+          </p>
+
+          <div class="contact-list">
+            <div>
+              <span>Телефон</span>
+              <strong>+7 (900) 000-00-00</strong>
+            </div>
+            <div>
+              <span>Email</span>
+              <strong>info@vezot.ru</strong>
+            </div>
+            <div>
+              <span>Адрес</span>
+              <strong>г. Калининград, ул. Примерная, 10</strong>
+            </div>
+            <div>
+              <span>Режим работы</span>
+              <strong>Ежедневно, 09:00 - 21:00</strong>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="leadForm">
+          <h3>Оставить заявку</h3>
+          <input type="text" name="name" placeholder="Ваше имя" required />
+          <input type="tel" name="phone" placeholder="Телефон" required />
+          <textarea name="message" rows="5" placeholder="Что нужно перевезти?"></textarea>
+          <button class="btn btn--primary" type="submit">Отправить заявку</button>
+          <p class="form-note">ЗАГЛУШКА: форма пока не отправляет данные на сервер.</p>
+        </form>
+      </div>
+
+      <div class="map-placeholder">
+        <!-- ЗАГЛУШКА: сюда можно вставить карту -->
+        <img
+          src="https://images.unsplash.com/photo-1524666041070-9d87656c25bb?auto=format&fit=crop&w=1600&q=80"
+          alt="Заглушка карты"
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <div class="logo logo--footer">
+          <span class="logo__mark">В</span>
+          <span class="logo__text">
+            <strong>Везёт</strong>
+            <small>грузоперевозки</small>
+          </span>
+        </div>
+        <p>Минималистичный шаблон сайта для компании грузоперевозок.</p>
+      </div>
+
+      <div class="footer__nav">
+        <a href="#services">Услуги</a>
+        <a href="#calc">Расчёт</a>
+        <a href="#about">О компании</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="footer__copy">
+        <span>© 2026 «Везёт»</span>
+        <span>Все права защищены</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
 </body>
 </html>
